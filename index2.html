@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Junts pel Masnou</title>
+  <style>
+    :root {
+      --principal: #009999;
+      --principal-fosc: #007777;
+      --text: #102027;
+      --mut: #667085;
+      --fons: #f6f8fa;
+      --blanc: #ffffff;
+      --vora: #e5e7eb;
+      --ombra: 0 18px 50px rgba(16, 32, 39, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--fons);
+    }
+
+    .contenidor {
+      width: min(1180px, calc(100% - 32px));
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--vora);
+    }
+
+    .nav {
+      min-height: 74px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .marca {
+      font-weight: 900;
+      color: var(--principal);
+      font-size: 22px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    nav a:hover { color: var(--principal); }
+
+    .boto {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 19px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 900;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .boto-principal {
+      background: var(--principal);
+      color: white;
+    }
+
+    .boto-principal:hover { background: var(--principal-fosc); }
+
+    .boto-secundari {
+      background: white;
+      color: var(--text);
+      border-color: var(--vora);
+    }
+
+    .boto-secundari:hover {
+      color: var(--principal);
+      border-color: var(--principal);
+    }
+
+    .hero {
+      padding: 82px 0 58px;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .etiqueta {
+      display: inline-block;
+      background: white;
+      color: var(--principal);
+      border: 1px solid rgba(0,153,153,.25);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-weight: 900;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: .95;
+      letter-spacing: -2.2px;
+    }
+
+    .hero p {
+      color: var(--mut);
+      font-size: 20px;
+      line-height: 1.62;
+      max-width: 680px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .panell {
+      background: white;
+      border-radius: 34px;
+      padding: 28px;
+      box-shadow: var(--ombra);
+      border: 1px solid var(--vora);
+    }
+
+    .panell h2 { margin-top: 0; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      background: #f0fbfb;
+      border-radius: 24px;
+      padding: 22px;
+      border: 1px solid rgba(0,153,153,.15);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 34px;
+      color: var(--principal);
+      margin-bottom: 4px;
+    }
+
+    section { padding: 62px 0; }
+
+    .cap-seccio {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 26px;
+    }
+
+    .cap-seccio h2 {
+      margin: 0;
+      font-size: clamp(31px, 4vw, 46px);
+      letter-spacing: -1.2px;
+    }
+
+    .cap-seccio p {
+      color: var(--mut);
+      line-height: 1.55;
+      max-width: 720px;
+      margin: 10px 0 0;
+    }
+
+    .graella-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .graella-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .targeta {
+      background: white;
+      border: 1px solid var(--vora);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(16,32,39,.06);
+      transition: .2s ease;
+    }
+
+    .targeta:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--ombra);
+    }
+
+    .targeta h3 {
+      margin: 0 0 10px;
+      font-size: 23px;
+    }
+
+    .targeta p {
+      color: var(--mut);
+      line-height: 1.58;
+      margin: 0 0 18px;
+    }
+
+    .categoria {
+      display: inline-block;
+      background: #e8fbfb;
+      color: var(--principal-fosc);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .enllac {
+      color: var(--principal);
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .bloc-destacat {
+      background: var(--principal);
+      color: white;
+      border-radius: 34px;
+      padding: 38px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .bloc-destacat p { color: #e6ffff; }
+
+    .agenda-item {
+      display: grid;
+      grid-template-columns: 86px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .data {
+      background: #e8fbfb;
+      color: var(--principal-fosc);
+      border-radius: 20px;
+      padding: 14px;
+      text-align: center;
+      font-weight: 900;
+    }
+
+    .data span {
+      display: block;
+      font-size: 28px;
+    }
+
+    .noticia-meta {
+      color: var(--principal);
+      font-weight: 900;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .candidat {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .foto-placeholder {
+      width: 82px;
+      height: 82px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #d9ffff, #ffffff);
+      border: 2px solid rgba(0,153,153,.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--principal);
+      font-weight: 900;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--vora);
+      border-radius: 16px;
+      padding: 14px 15px;
+      font-size: 16px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--principal);
+      box-shadow: 0 0 0 3px rgba(0,153,153,.15);
+    }
+
+    footer {
+      background: #0b2428;
+      color: white;
+      padding: 42px 0;
+      margin-top: 30px;
+    }
+
+    footer a { color: white; }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .menu-mobile { display: none; }
+
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .menu-mobile { display: inline-flex; }
+      .hero, .graella-3, .graella-2, .bloc-destacat, .footer-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 48px; }
+      .cap-seccio { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="contenidor nav">
+      <a class="marca" href="#inici">Junts pel Masnou</a>
+      <nav>
+        <a href="#programa">Programa</a>
+        <a href="#candidatura">Candidatura</a>
+        <a href="#agenda">Agenda</a>
+        <a href="#noticies">Notícies</a>
+        <a href="#publicacions">Publicacions</a>
+        <a class="boto boto-principal" href="#contacte">Contacta</a>
+      </nav>
+      <a class="boto boto-principal menu-mobile" href="#contacte">Contacta</a>
+    </div>
+  </header>
+
+  <main id="inici">
+    <section class="contenidor hero">
+      <div>
+        <span class="etiqueta">El Masnou, amb mirada de futur</span>
+        <h1>Una web corporativa per explicar projecte, equip i dia a dia.</h1>
+        <p>Espai digital de Junts pel Masnou per publicar el programa electoral, presentar la candidatura, anunciar actes i compartir notícies, escrits i publicacions.</p>
+        <div class="hero-actions">
+          <a class="boto boto-principal" href="#programa">Veure programa</a>
+          <a class="boto boto-secundari" href="#noticies">Últimes notícies</a>
+        </div>
+      </div>
+
+      <aside class="panell">
+        <h2>Actualitat</h2>
+        <p>Destaca aquí l’últim comunicat, acte o publicació important.</p>
+        <div class="stats">
+          <div class="stat"><strong>8</strong>eixos de programa</div>
+          <div class="stat"><strong>12</strong>persones a l’equip</div>
+          <div class="stat"><strong>4</strong>actes previstos</div>
+          <div class="stat"><strong>24</strong>publicacions</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="programa" class="contenidor">
+      <div class="cap-seccio">
+        <div>
+          <h2>Programa electoral</h2>
+          <p>Organitza les propostes per àmbits perquè la ciutadania pugui entendre ràpidament el projecte municipal.</p>
+        </div>
+        <a class="boto boto-secundari" href="#contacte">Aporta una proposta</a>
+      </div>
+
+      <div class="graella-3">
+        <article class="targeta">
+          <span class="categoria">Espai públic</span>
+          <h3>Carrers nets, accessibles i cuidats</h3>
+          <p>Pla de manteniment, neteja, accessibilitat i millora de places, voreres i entorns escolars.</p>
+          <a class="enllac" href="propostes/carrers-nets-accessibles.html">Llegir proposta →</a>
+        </article>
+        <article class="targeta">
+          <span class="categoria">Economia local</span>
+          <h3>Comerç de proximitat i vida als barris</h3>
+          <p>Mesures per dinamitzar el comerç local, mercats, restauració i activitat econòmica de proximitat.</p>
+          <a class="enllac" href="propostes/comerc-local-viu.html">Llegir proposta →</a>
+        </article>
+        <article class="targeta">
+          <span class="categoria">Habitatge</span>
+          <h3>Habitatge assequible per a joves i famílies</h3>
+          <p>Propostes per facilitar l’arrelament al municipi i ampliar les oportunitats d’habitatge.</p>
+          <a class="enllac" href="propostes/habitatge-joves.html">Llegir proposta →</a>
+        </article>
+        <article class="targeta">
+          <span class="categoria">Mobilitat</span>
+          <h3>Mobilitat segura i connectada</h3>
+          <p>Camins escolars, transport públic, connexions entre barris i millora de la seguretat viària.</p>
+          <a class="enllac" href="propostes/mobilitat-segura.html">Llegir proposta →</a>
+        </article>
+        <article class="targeta">
+          <span class="categoria">Cultura</span>
+          <h3>Cultura, llengua i identitat local</h3>
+          <p>Impuls al teixit cultural, entitats, festes populars i promoció del català.</p>
+          <a class="enllac" href="#contacte">Completar fitxa →</a>
+        </article>
+        <article class="targeta">
+          <span class="categoria">Sostenibilitat</span>
+          <h3>Un Masnou verd i responsable</h3>
+          <p>Accions per millorar l’arbrat, l’eficiència energètica, la gestió de residus i el litoral.</p>
+          <a class="enllac" href="#contacte">Completar fitxa →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="candidatura" class="contenidor">
+      <div class="cap-seccio">
+        <div>
+          <h2>Candidatura</h2>
+          <p>Espai per presentar el candidat o candidata, l’equip i els escrits de candidatura.</p>
+        </div>
+      </div>
+
+      <div class="graella-2">
+        <article class="targeta candidat">
+          <div class="foto-placeholder">Foto</div>
+          <div>
+            <h3>Nom del candidat/a</h3>
+            <p>Text breu de presentació: trajectòria, compromís amb el Masnou i prioritats polítiques.</p>
+            <a class="enllac" href="#publicacions">Llegir escrits →</a>
+          </div>
+        </article>
+        <article class="targeta">
+          <span class="categoria">Escrit de candidatura</span>
+          <h3>Per què ens presentem</h3>
+          <p>Publica aquí el text polític principal de la candidatura, amb to institucional i proper.</p>
+          <a class="enllac" href="#contacte">Editar contingut →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="agenda" class="contenidor">
+      <div class="cap-seccio">
+        <div>
+          <h2>Agenda</h2>
+          <p>Actes, trobades veïnals, reunions obertes, passejades de barri i activitats de campanya.</p>
+        </div>
+      </div>
+
+      <div class="graella-2">
+        <article class="targeta agenda-item">
+          <div class="data"><span>10</span>MAIG</div>
+          <div><h3>Trobada veïnal a Ocata</h3><p>Plaça d’Ocata · 18:30 h</p></div>
+        </article>
+        <article class="targeta agenda-item">
+          <div class="data"><span>18</span>MAIG</div>
+          <div><h3>Presentació de propostes</h3><p>Can Malet · 19:00 h</p></div>
+        </article>
+        <article class="targeta agenda-item">
+          <div class="data"><span>25</span>MAIG</div>
+          <div><h3>Passejada pel Masnou Alt</h3><p>Punt de sortida a confirmar · 11:00 h</p></div>
+        </article>
+        <article class="targeta agenda-item">
+          <div class="data"><span>02</span>JUNY</div>
+          <div><h3>Debat obert amb entitats</h3><p>Equipament municipal · 19:30 h</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="noticies" class="contenidor">
+      <div class="cap-seccio">
+        <div>
+          <h2>Notícies</h2>
+          <p>Publica el dia a dia: comunicats, posicionaments, actes, visites i novetats del municipi.</p>
+        </div>
+        <a class="boto boto-secundari" href="#publicacions">Veure publicacions</a>
+      </div>
+
+      <div class="graella-3">
+        <article class="targeta">
+          <div class="noticia-meta">Actualitat · 27 abril 2026</div>
+          <h3>Junts pel Masnou presenta les línies de treball municipal</h3>
+          <p>Resum de la notícia, amb titular clar i text introductori per ampliar després.</p>
+          <a class="enllac" href="#contacte">Llegir més →</a>
+        </article>
+        <article class="targeta">
+          <div class="noticia-meta">Barri · 26 abril 2026</div>
+          <h3>Recollida de propostes veïnals</h3>
+          <p>Explica aquí una trobada, una visita o una iniciativa participativa.</p>
+          <a class="enllac" href="#contacte">Llegir més →</a>
+        </article>
+        <article class="targeta">
+          <div class="noticia-meta">Comunicats · 25 abril 2026</div>
+          <h3>Posicionament sobre un tema municipal</h3>
+          <p>Espai per comunicats polítics, notes de premsa o posicionaments públics.</p>
+          <a class="enllac" href="#contacte">Llegir més →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="publicacions" class="contenidor">
+      <div class="cap-seccio">
+        <div>
+          <h2>Publicacions i escrits</h2>
+          <p>Articles d’opinió, cartes, textos de candidatura i publicacions del dia a dia.</p>
+        </div>
+      </div>
+
+      <div class="graella-2">
+        <article class="targeta">
+          <span class="categoria">Article</span>
+          <h3>El Masnou que volem construir</h3>
+          <p>Text de reflexió política per explicar model de poble, prioritats i compromís amb la ciutadania.</p>
+          <a class="enllac" href="#contacte">Llegir escrit →</a>
+        </article>
+        <article class="targeta">
+          <span class="categoria">Candidatura</span>
+          <h3>Una candidatura al servei del poble</h3>
+          <p>Espai per publicar escrits signats pel candidat/a o per membres de l’equip.</p>
+          <a class="enllac" href="#contacte">Llegir escrit →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="contenidor">
+      <div class="bloc-destacat">
+        <div>
+          <h2>Vols rebre novetats?</h2>
+          <p>Subscriu-te per rebre agenda, notícies i publicacions de Junts pel Masnou.</p>
+        </div>
+        <a class="boto boto-secundari" href="#contacte">Escriu-nos</a>
+      </div>
+    </section>
+
+    <section id="contacte" class="contenidor">
+      <div class="cap-seccio">
+        <div>
+          <h2>Contacte</h2>
+          <p>Formulari visual. Perquè enviï correus de veritat cal connectar-lo després amb Formspree, Netlify Forms o un correu corporatiu.</p>
+        </div>
+      </div>
+
+      <div class="graella-2">
+        <form class="targeta" onsubmit="enviar(event)">
+          <input type="text" placeholder="Nom i cognoms" required>
+          <input type="email" placeholder="Correu electrònic" required>
+          <select required>
+            <option value="">Motiu del contacte</option>
+            <option>Vull fer una proposta</option>
+            <option>Vull participar</option>
+            <option>Premsa / comunicació</option>
+            <option>Altres</option>
+          </select>
+          <textarea rows="5" placeholder="Escriu el teu missatge" required></textarea>
+          <button class="boto boto-principal" type="submit">Enviar missatge</button>
+          <p id="missatge" style="display:none;color:var(--principal);font-weight:900;margin:0;">Gràcies! Hem rebut el teu missatge.</p>
+        </form>
+
+        <div class="targeta">
+          <h3>També ens pots seguir</h3>
+          <p>Instagram, X/Twitter, Facebook, WhatsApp o canal de Telegram.</p>
+          <p><strong>Correu:</strong> contacte@juntsmasnou.cat</p>
+          <p><strong>Municipi:</strong> El Masnou</p>
+          <p><strong>Color principal:</strong> #009999</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contenidor footer-grid">
+      <div>
+        <strong>Junts pel Masnou</strong>
+        <p>Web corporativa de projecte, programa, candidatura i actualitat.</p>
+      </div>
+      <div>
+        <a href="#programa">Programa</a> · <a href="#agenda">Agenda</a> · <a href="#noticies">Notícies</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function enviar(event) {
+      event.preventDefault();
+      document.getElementById('missatge').style.display = 'block';
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>
